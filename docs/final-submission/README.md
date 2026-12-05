@@ -7,6 +7,11 @@ validated release described here.
 
 ## Read and present
 
+- **[Complete delivery ZIP](OEP-2026-13_Final_Delivery_2026-12-05.zip)**: tracked
+  source and submission files at revision `1b8696202e69eecda644f7bfecb385644479b9a1`.
+  SHA-256: `87858401f287c3c2c10ace7e58018991875d2dfc7ec4661bcbb60c50298b0ecd`.
+  The archive excludes local secrets, database files and installed dependencies.
+
 - **OEP-2026-13_Complete_Submission.pdf**: consolidated submission with the current
   release summary, original synopsis/SRS/design/planned STP, executed STP addendum,
   test reports, maintenance and verified Agile evidence. Older planned/approval
