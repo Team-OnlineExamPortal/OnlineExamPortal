@@ -1,0 +1,94 @@
+TAP version 13
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[audit] FORBIDDEN INSUFFICIENT_ROLE /api/reports/exams/6b13c998f48354bed133ab1f req=3213cedf-4b71-4025-ac43-5a74152956d8
+# Subtest: results against isolated real MongoDB
+    # Subtest: persists one result under concurrent submissions and prevents subsequent saves
+    ok 1 - persists one result under concurrent submissions and prevents subsequent saves
+      ---
+      duration_ms: 321.5417
+      type: 'test'
+      ...
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: snapshot grading survives bank changes and disabled questions
+    ok 2 - snapshot grading survives bank changes and disabled questions
+      ---
+      duration_ms: 31.3835
+      type: 'test'
+      ...
+[audit] FORBIDDEN FORBIDDEN /api/attempts/6b13c999f48354bed133ab7c/submit req=bf9438fa-607a-419d-a009-403ab629b5b6
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: history finalizes overdue attempts, and unrelated students cannot submit them
+    ok 3 - history finalizes overdue attempts, and unrelated students cannot submit them
+      ---
+      duration_ms: 47.2746
+      type: 'test'
+      ...
+    # Subtest: failed grading leaves the attempt retryable without a partial result
+    ok 4 - failed grading leaves the attempt retryable without a partial result
+      ---
+      duration_ms: 27.8692
+      type: 'test'
+      ...
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: reading an overdue attempt persists its final score and rejects later answers
+    ok 5 - reading an overdue attempt persists its final score and rejects later answers
+      ---
+      duration_ms: 44.9753
+      type: 'test'
+      ...
+    # Subtest: invalid option and review values never modify persisted answers
+    ok 6 - invalid option and review values never modify persisted answers
+      ---
+      duration_ms: 73.6384
+      type: 'test'
+      ...
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: deadline sweep finalizes an attempt without a browser request
+    ok 7 - deadline sweep finalizes an attempt without a browser request
+      ---
+      duration_ms: 28.2283
+      type: 'test'
+      ...
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: backfilling a previously submitted attempt preserves its submission time
+    ok 8 - backfilling a previously submitted attempt preserves its submission time
+      ---
+      duration_ms: 24.764
+      type: 'test'
+      ...
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:28244) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+    # Subtest: concurrent save and submit preserve the winning committed state
+    ok 9 - concurrent save and submit preserve the winning committed state
+      ---
+      duration_ms: 35.3387
+      type: 'test'
+      ...
+    # Subtest: local attempt read load probe
+    ok 10 - local attempt read load probe # SKIP
+      ---
+      duration_ms: 0.3461
+      type: 'test'
+      ...
+    1..10
+ok 1 - results against isolated real MongoDB
+  ---
+  duration_ms: 2036.9259
+  type: 'suite'
+  ...
+1..1
+# tests 10
+# suites 1
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 2049.3427

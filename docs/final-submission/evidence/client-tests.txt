@@ -1,0 +1,38 @@
+
+> oep-client@0.1.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.0 C:/Users/samar/OneDrive/Desktop/pes/.review-pr37/client
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+   Start at  13:51:25
+   Duration  14.49s (tests 57%, environment 32%, import 10%, worker 1%, transform 1%)
+
+ % Coverage report from v8
+----------------|---------|----------|---------|---------|----------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+----------------|---------|----------|---------|---------|----------------------
+All files       |   92.19 |    80.99 |   91.04 |   94.73 |
+ src            |    97.5 |    93.75 |   96.96 |     100 |
+  App.jsx       |     100 |     90.9 |     100 |     100 | 13
+  api.js        |   97.29 |      100 |   95.23 |     100 |
+  auth.jsx      |   97.05 |       75 |     100 |     100 | 50
+ src/components |     100 |     87.5 |     100 |     100 |
+  Shell.jsx     |     100 |     87.5 |     100 |     100 | 22
+ src/pages      |   90.74 |    79.25 |   88.88 |    93.2 |
+  Admin.jsx     |    95.6 |    88.67 |   90.69 |   95.52 | 120-121,124
+  Dashboard.jsx |     100 |       80 |     100 |     100 | 22,28
+  Exam.jsx      |   85.63 |    70.05 |   80.55 |      90 | ...0,100-104,179-181
+  Login.jsx     |     100 |    96.87 |     100 |     100 | 21
+----------------|---------|----------|---------|---------|----------------------
+
+=============================== Coverage summary ===============================
+Statements   : 92.19% ( 378/410 )
+Branches     : 80.99% ( 277/342 )
+Functions    : 91.04% ( 122/134 )
+Lines        : 94.73% ( 306/323 )
+================================================================================

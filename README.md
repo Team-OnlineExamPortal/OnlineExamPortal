@@ -79,6 +79,10 @@ administrator setup and [client/README.md](client/README.md) for frontend detail
 
 ## Validation and submission
 
+Start with the [complete final submission package](docs/final-submission/README.md),
+including the consolidated PDF, final presentation, fresh reports, verified backlog
+evidence and dated retrospective sprint recordings.
+
 See the [validation and release report](docs/OEP-2026-13_Validation_and_Release_Report.pdf),
 [requirement matrix](docs/requirements-traceability.md), and
 [executed validation record](docs/validation-execution.md) for actual test outcomes

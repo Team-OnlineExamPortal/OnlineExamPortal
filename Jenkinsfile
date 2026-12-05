@@ -30,6 +30,9 @@ pipeline {
     stage('Container deployment') {
       steps { sh 'docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml up --build -d --wait --wait-timeout 240' }
     }
+    stage('Submission package') {
+      steps { sh 'node scripts/check-submission.cjs' }
+    }
     stage('Database integration') {
       steps { sh 'node server/scripts/test-results-integration.js' }
     }

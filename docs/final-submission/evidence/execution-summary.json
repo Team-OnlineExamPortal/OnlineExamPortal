@@ -1,0 +1,91 @@
+{
+  "preparedDate": "2026-12-05",
+  "sourceRevision": "3aba03c48cc4d6dbdc0d75b63c60cbd056c521aa",
+  "localTests": {
+    "server": 137,
+    "frontend": 29,
+    "realMongoPassed": 9,
+    "realMongoSkipped": 1
+  },
+  "staticAnalysis": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "coverage": {
+    "server": {
+      "lines": {
+        "total": 644,
+        "covered": 587,
+        "skipped": 0,
+        "pct": 91.14
+      },
+      "statements": {
+        "total": 710,
+        "covered": 637,
+        "skipped": 0,
+        "pct": 89.71
+      },
+      "functions": {
+        "total": 95,
+        "covered": 87,
+        "skipped": 0,
+        "pct": 91.57
+      },
+      "branches": {
+        "total": 615,
+        "covered": 493,
+        "skipped": 0,
+        "pct": 80.16
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": "Unknown"
+      }
+    },
+    "client": {
+      "lines": {
+        "total": 323,
+        "covered": 306,
+        "skipped": 0,
+        "pct": 94.73
+      },
+      "statements": {
+        "total": 410,
+        "covered": 378,
+        "skipped": 0,
+        "pct": 92.19
+      },
+      "functions": {
+        "total": 134,
+        "covered": 122,
+        "skipped": 0,
+        "pct": 91.04
+      },
+      "branches": {
+        "total": 342,
+        "covered": 277,
+        "skipped": 0,
+        "pct": 80.99
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "deployedEvidenceRun": "https://github.com/Team-OnlineExamPortal/OnlineExamPortal/actions/runs/44694075818",
+  "deployedEvidenceDate": "2026-11-20",
+  "securityRequests": 298,
+  "securityGroups": 10,
+  "backlogVerified": true,
+  "humanAcceptance": [
+    "Teammate review and protected-main merge",
+    "Faculty acceptance of representative load and monitoring window",
+    "Acceptance of retrospective sprint recordings",
+    "Institutional production policies"
+  ]
+}
