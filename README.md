@@ -44,7 +44,7 @@ online-exam-portal/
  
 ## Development methodology
  
-Agile (Scrum, 6 sprints). See `docs/` for the full SRS, SAD, STP and sprint plan.
+Agile (Scrum). The original six-sprint plan was reduced to **two sprints at the professor's request**; see [docs/deviations.md](docs/deviations.md) and the [schedule/Gantt chart](docs/gantt-and-schedule.md). See `docs/` for the full SRS, SAD, STP and sprint plan.
  
 ## Getting started
  
@@ -96,6 +96,6 @@ and Pass/Fail status for every planned case. The
 [review closure](docs/validation-review-closure.md) document the expanded security
 checks and 80% aggregate server/frontend coverage gates.
 
-The combined implementation is validated on the feature branches. Protected-main
-merging still requires teammate review, and institutional production acceptance
+The combined implementation was approved by a teammate and merged to `main` through
+PR #76 on 6 December 2026 (see [live GitHub evidence](docs/github-evidence.md)). Institutional production acceptance
 requires the decisions listed in the report.

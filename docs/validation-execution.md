@@ -1,5 +1,11 @@
 # Validation execution record
 
+> **Counts refreshed 6 December 2026.** The Jenkins run below was executed at revision
+> `b57d332`; later security/coverage expansion raised the totals. Current figures at the
+> release revision, re-run 6 Dec 2026: **137 server tests, 29 frontend tests, 0 lint errors/warnings,
+> server coverage 91.14% lines / 80.16% branches, frontend 94.73% lines / 80.99% branches.**
+> The table below keeps the historical Jenkins measurements with their original revision.
+
 Executed Jenkins pipeline: [44678707349](https://github.com/Team-OnlineExamPortal/OnlineExamPortal/actions/runs/44678707349).
 
 Validated revision: b57d332911af0e8b465f3b49e5407107fccc7165.
@@ -23,7 +29,7 @@ Validated revision: b57d332911af0e8b465f3b49e5407107fccc7165.
 
 ## Review boundaries
 
-- The feature PRs require teammate review and merging through protected main.
+- Review and merge status (updated 6 Dec 2026): the feature PRs #28-#57 were merged through protected main, and the consolidated PR #76 was approved by Saikavin-S and merged on 6 Dec 2026. See `github-evidence.md`.
 - The recorded load profile needs team/faculty acceptance for the representative release environment.
 - The sampled two-minute test window is the scope of the availability measurement. Continue monitoring during intended live exam windows.
 - Institutional certificates, database access controls and backup/retention approval are required for internet-facing production use.

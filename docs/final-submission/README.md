@@ -32,11 +32,19 @@ validated release described here.
 - **../requirements-traceability.md**, **../security-validation-plan.md** and
   **../maintenance-plan.md**: current implementation, security and operations detail.
 
+## Added 6 December 2026 (completeness pass)
+
+- **OEP-2026-13_Final_Report_Addendum.pdf**: validation areas, defect summary, captioned figures, maintenance categories, conclusion, limitations and future work.
+- **final-presentation.pptx** (editable, 13 slides) and a text-bearing `final-presentation.pdf`.
+- **test-cases.xlsx** / [../test-cases.md](../test-cases.md): 187 typed Unit/Integration/System cases, at least 8 per functional requirement, with actual results.
+- [../github-evidence.md](../github-evidence.md) (live GitHub facts read on 6 Dec), [../deviations.md](../deviations.md) (six sprints reduced to two at the professor's request), [../gantt-and-schedule.md](../gantt-and-schedule.md), [../static-analysis-report.md](../static-analysis-report.md), [../postman/](../postman/README.md), [../screenshots/README.md](../screenshots/README.md), `../../RELEASE_NOTES.md`.
+
 ## Release and acceptance
 
-The consolidated pull request targets main and preserves the original feature
-history. It requires a genuine teammate approving review; do not bypass branch
-protection or self-approve. Closed earlier PRs did not merge their work into main.
+The consolidated pull request #76 preserved the original feature history. It was approved
+by teammate Saikavin-S and merged to main on 6 December 2026 (merge commit `e3325ef`). Closed
+earlier PRs #59-#74 did not merge their work into main; #76 carried it. Live facts are in
+[../github-evidence.md](../github-evidence.md).
 
 The test load and two-minute availability measurement have recorded passing probe
 results. Faculty/team acceptance of their representative environment/window remains
