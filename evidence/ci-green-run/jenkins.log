@@ -1,0 +1,777 @@
+Started
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/portal
+[Pipeline] {
+[Pipeline] ws
+Running in /workspace/oep
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-06T17:18:10.579Z] Timeout set to expire in 25 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Install)
+[Pipeline] sh
+[2026-12-06T17:18:10.959Z] + mkdir -p .local/reports
+[Pipeline] sh
+[2026-12-06T17:18:11.231Z] + npm ci --no-audit --no-fund
+[2026-12-06T17:18:13.716Z] npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+[2026-12-06T17:18:13.716Z] 
+[2026-12-06T17:18:13.716Z] added 205 packages in 2s
+[Pipeline] sh
+[2026-12-06T17:18:13.995Z] + npm ci --prefix server --no-audit --no-fund
+[2026-12-06T17:18:17.229Z] npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+[2026-12-06T17:18:17.780Z] 
+[2026-12-06T17:18:17.780Z] added 432 packages in 4s
+[Pipeline] sh
+[2026-12-06T17:18:18.049Z] + npm ci --prefix client --no-audit --no-fund
+[2026-12-06T17:18:20.533Z] 
+[2026-12-06T17:18:20.533Z] added 117 packages in 2s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Static analysis)
+[Pipeline] sh
+[2026-12-06T17:18:20.859Z] + npm run lint -- --format json --output-file .local/reports/eslint.json
+[2026-12-06T17:18:20.859Z] 
+[2026-12-06T17:18:20.859Z] > lint
+[2026-12-06T17:18:20.859Z] > eslint . --format json --output-file .local/reports/eslint.json
+[2026-12-06T17:18:20.859Z] 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit and UI tests)
+[Pipeline] sh
+[2026-12-06T17:18:23.035Z] + npm test --prefix server -- --coverage --coverageReporters=json-summary --coverageReporters=text
+[2026-12-06T17:18:23.035Z] 
+[2026-12-06T17:18:23.035Z] > oep-server@0.1.0 test
+[2026-12-06T17:18:23.035Z] > jest --runInBand --coverage --coverageReporters=json-summary --coverageReporters=text
+[2026-12-06T17:18:23.035Z] 
+[2026-12-06T17:18:24.898Z] PASS tests/attempts.test.js
+[2026-12-06T17:18:25.149Z] PASS tests/exams.test.js
+[2026-12-06T17:18:25.399Z] PASS tests/auth.test.js
+[2026-12-06T17:18:25.399Z] PASS tests/domain.test.js
+[2026-12-06T17:18:25.650Z] PASS tests/questions.test.js
+[2026-12-06T17:18:25.901Z] PASS tests/deadlines.test.js
+[2026-12-06T17:18:25.901Z] PASS tests/audit.test.js
+[2026-12-06T17:18:25.901Z] PASS tests/admin.test.js
+[2026-12-06T17:18:26.152Z] PASS tests/errors.test.js
+[2026-12-06T17:18:26.403Z] PASS tests/input.test.js
+[2026-12-06T17:18:26.653Z] PASS tests/authorization-audit.test.js
+[2026-12-06T17:18:26.653Z] PASS tests/grading.test.js
+[2026-12-06T17:18:26.653Z] PASS tests/performance.test.js
+[2026-12-06T17:18:26.904Z] PASS tests/readiness.test.js
+[2026-12-06T17:18:26.904Z] ----------------|---------|----------|---------|---------|----------------------------------------------------------
+[2026-12-06T17:18:26.904Z] File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                        
+[2026-12-06T17:18:26.904Z] ----------------|---------|----------|---------|---------|----------------------------------------------------------
+[2026-12-06T17:18:26.904Z] All files       |   89.71 |    80.16 |   91.57 |   91.14 |                                                          
+[2026-12-06T17:18:26.904Z]  admin.js       |     100 |      100 |     100 |     100 |                                                          
+[2026-12-06T17:18:26.904Z]  app.js         |      92 |       75 |     100 |   91.66 | 40-44                                                    
+[2026-12-06T17:18:26.904Z]  attempts.js    |   84.02 |    64.83 |     100 |   85.92 | 45,53-56,104,152-159,196-199,254,262-265,270,297,323,329 
+[2026-12-06T17:18:26.904Z]  audit.js       |     100 |      100 |     100 |     100 |                                                          
+[2026-12-06T17:18:26.904Z]  auth.js        |   91.01 |     86.3 |     100 |   92.77 | 92,132-136,204,226                                       
+[2026-12-06T17:18:26.904Z]  deadlines.js   |     100 |      100 |     100 |     100 |                                                          
+[2026-12-06T17:18:26.904Z]  domain.js      |     100 |    96.46 |     100 |     100 | 49,54,101                                                
+[2026-12-06T17:18:26.904Z]  errors.js      |     100 |      100 |     100 |     100 |                                                          
+[2026-12-06T17:18:26.904Z]  exams.js       |    93.4 |    81.05 |     100 |    93.1 | 80,264-272,309,346                                       
+[2026-12-06T17:18:26.904Z]  grading.js     |   90.47 |    77.77 |     100 |   94.73 | 22                                                       
+[2026-12-06T17:18:26.904Z]  input.js       |    92.3 |    93.33 |     100 |     100 | 11                                                       
+[2026-12-06T17:18:26.904Z]  models.js      |     100 |      100 |     100 |     100 |                                                          
+[2026-12-06T17:18:26.904Z]  questions.js   |   97.43 |    86.95 |     100 |   97.29 | 26                                                       
+[2026-12-06T17:18:26.904Z]  reports.js     |   52.38 |        0 |   16.66 |   57.89 | 12-20                                                    
+[2026-12-06T17:18:26.904Z]  results.js     |   45.83 |        0 |       0 |      55 | 12-20,23-28                                              
+[2026-12-06T17:18:26.904Z]  submissions.js |   88.09 |    71.87 |     100 |   91.89 | 34,41,50                                                 
+[2026-12-06T17:18:26.904Z] ----------------|---------|----------|---------|---------|----------------------------------------------------------
+[2026-12-06T17:18:26.904Z] 
+[2026-12-06T17:18:26.905Z] Test Suites: 14 passed, 14 total
+[2026-12-06T17:18:26.905Z] Tests:       137 passed, 137 total
+[2026-12-06T17:18:26.905Z] Snapshots:   0 total
+[2026-12-06T17:18:26.905Z] Time:        3.639 s
+[2026-12-06T17:18:26.905Z] Ran all test suites.
+[Pipeline] sh
+[2026-12-06T17:18:27.171Z] + npm run test:domain --prefix server -- --coverageDirectory=coverage-domain
+[2026-12-06T17:18:27.171Z] 
+[2026-12-06T17:18:27.171Z] > oep-server@0.1.0 test:domain
+[2026-12-06T17:18:27.171Z] > jest tests/domain.test.js --runInBand --coverage --collectCoverageFrom=src/domain.js --coverageDirectory=coverage-domain
+[2026-12-06T17:18:27.171Z] 
+[2026-12-06T17:18:28.088Z] PASS tests/domain.test.js
+[2026-12-06T17:18:28.088Z]   FR-005 / NFR-006: Question Selection and Shuffle Domain Logic
+[2026-12-06T17:18:28.088Z]     selectQuestions
+[2026-12-06T17:18:28.088Z]       ✓ selects the requested number of questions (3 ms)
+[2026-12-06T17:18:28.088Z]       ✓ excludes disabled questions (flagged with disabled: true) (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ excludes disabled questions (flagged with status: "disabled") (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ throws INSUFFICIENT_QUESTIONS when active questions are less than requested count (4 ms)
+[2026-12-06T17:18:28.088Z]       ✓ throws INSUFFICIENT_QUESTIONS when pool has enough questions but too many are disabled
+[2026-12-06T17:18:28.088Z]       ✓ validates inputs strictly (2 ms)
+[2026-12-06T17:18:28.088Z]       ✓ does not mutate the original pool or question objects (immutability) (2 ms)
+[2026-12-06T17:18:28.088Z]       ✓ shuffles options when shuffleOptions is enabled (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ produces randomized selections across multiple invocations (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ rejects invalid options and random source (2 ms)
+[2026-12-06T17:18:28.088Z]     shuffle helper
+[2026-12-06T17:18:28.088Z]       ✓ shuffles an empty array and single-item array correctly (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ throws TypeError when input is not an array (5 ms)
+[2026-12-06T17:18:28.088Z]       ✓ accepts an injectable random source and returns a deterministic permutation
+[2026-12-06T17:18:28.088Z]       ✓ rejects random sources that return values outside [0, 1) (2 ms)
+[2026-12-06T17:18:28.088Z]     scoreAttempt
+[2026-12-06T17:18:28.088Z]       ✓ scores correct, wrong, and unanswered with negative marking disabled (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ applies configurable negative penalty and accepts answer records (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ counts a supplied but invalid option as incorrect and leaves score negative when penalty exceeds marks
+[2026-12-06T17:18:28.088Z]       ✓ handles empty attempts, null answers, alternate question identifiers and option object IDs (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ validates question, answer, settings, and score configuration (5 ms)
+[2026-12-06T17:18:28.088Z]     NFR-006: Decoupling / Framework Independence
+[2026-12-06T17:18:28.088Z]       ✓ domain.js does not import express or mongoose (1 ms)
+[2026-12-06T17:18:28.088Z]       ✓ can load and execute selection and scoring when Express and Mongoose imports are blocked (26 ms)
+[2026-12-06T17:18:28.088Z] 
+[2026-12-06T17:18:28.088Z] -----------|---------|----------|---------|---------|-------------------
+[2026-12-06T17:18:28.088Z] File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+[2026-12-06T17:18:28.088Z] -----------|---------|----------|---------|---------|-------------------
+[2026-12-06T17:18:28.089Z] All files  |     100 |    96.46 |     100 |     100 |                   
+[2026-12-06T17:18:28.089Z]  domain.js |     100 |    96.46 |     100 |     100 | 49,54,101         
+[2026-12-06T17:18:28.089Z] -----------|---------|----------|---------|---------|-------------------
+[2026-12-06T17:18:28.089Z] Test Suites: 1 passed, 1 total
+[2026-12-06T17:18:28.089Z] Tests:       21 passed, 21 total
+[2026-12-06T17:18:28.089Z] Snapshots:   0 total
+[2026-12-06T17:18:28.089Z] Time:        0.631 s, estimated 1 s
+[2026-12-06T17:18:28.089Z] Ran all test suites matching tests/domain.test.js.
+[Pipeline] sh
+[2026-12-06T17:18:28.355Z] + npm run test:coverage --prefix client
+[2026-12-06T17:18:28.355Z] 
+[2026-12-06T17:18:28.355Z] > oep-client@0.1.0 test:coverage
+[2026-12-06T17:18:28.355Z] > vitest run --coverage
+[2026-12-06T17:18:28.355Z] 
+[2026-12-06T17:18:28.908Z] 
+[2026-12-06T17:18:28.908Z] [1m[30m[46m RUN [49m[39m[22m [36mv5.1.0 [39m[90m/workspace/oep/client[39m
+[2026-12-06T17:18:28.908Z]       [2mCoverage enabled with [22m[33mv8[39m
+[2026-12-06T17:18:28.908Z] 
+[2026-12-06T17:18:30.256Z]  [32m✓[39m src/api.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+[2026-12-06T17:18:33.493Z]  [32m✓[39m src/pages/PortalStates.test.jsx [2m([22m[2m8 tests[22m[2m)[22m[33m 1898[2mms[22m[39m
+[2026-12-06T17:18:33.493Z]    [33m[2m✓[22m[39m recovers a dashboard load failure after refresh and handles an empty response[33m 650[2mms[22m[39m
+[2026-12-06T17:18:33.493Z]    [33m[2m✓[22m[39m displays registration errors and lets the user return to sign-in[33m 794[2mms[22m[39m
+[2026-12-06T17:18:35.357Z]  [32m✓[39m src/auth.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 485[2mms[22m[39m
+[2026-12-06T17:18:35.357Z]    [33m[2m✓[22m[39m registers as a student, restores the profile and clears the session on logout[33m 463[2mms[22m[39m
+[2026-12-06T17:18:35.607Z]  [32m✓[39m src/pages/Admin.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 5186[2mms[22m[39m
+[2026-12-06T17:18:35.607Z]    [33m[2m✓[22m[39m edits and disables a question, schedules an exam, and reads an administrator report[33m 2524[2mms[22m[39m
+[2026-12-06T17:18:35.607Z]    [33m[2m✓[22m[39m shows API validation failures and keeps the entered question[33m 374[2mms[22m[39m
+[2026-12-06T17:18:35.608Z]    [33m[2m✓[22m[39m creates a new question, removes a selected option safely and can cancel editing[33m 1864[2mms[22m[39m
+[2026-12-06T17:18:35.608Z]    [33m[2m✓[22m[39m shows an empty report without inventing an average or result rows[33m 421[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]  [32m✓[39m src/App.test.jsx [2m([22m[2m9 tests[22m[2m)[22m[33m 7678[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]    [32m✓[39m student portal journey (NFR-003) [2m(9)[22m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m routes an administrator login to the administrator workspace[33m 1145[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m renders HTML-like question content as text[33m 1053[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m signs in, starts an available exam in one dashboard click, navigates, saves answers and review state, submits, and views history[33m 2196[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m keeps attempt start honest when the backend route is unavailable[33m 788[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m does not submit when a student cancels the manual confirmation[33m 550[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m automatically submits a server-expired attempt without showing a manual confirmation[33m 435[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m persists a failed answer locally and retries it after reconnecting[33m 599[2mms[22m[39m
+[2026-12-06T17:18:38.094Z]      [33m[2m✓[22m[39m keeps the newest answer and waits for an in-flight save before submission[33m 818[2mms[22m[39m
+[2026-12-06T17:18:38.345Z] 
+[2026-12-06T17:18:38.345Z] [2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2026-12-06T17:18:38.345Z] [2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2026-12-06T17:18:38.345Z] [2m   Start at [22m 17:18:28
+[2026-12-06T17:18:38.345Z] [2m   Duration [22m 9.52s[2m (tests 70%, environment 19%, import 8%, transform 3%, worker 1%)[22m
+[2026-12-06T17:18:38.345Z] 
+[2026-12-06T17:18:38.345Z] [2m    Isolate [22m [33m5 workers spawned[39m[2m · ~964ms startup each (spawn + environment, per file)[22m
+[2026-12-06T17:18:38.345Z] [2m            [22m [2mat least ~642ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+[2026-12-06T17:18:38.345Z] 
+[2026-12-06T17:18:38.345Z] [34m % [39m[2mCoverage report from [22m[33mv8[39m
+[2026-12-06T17:18:38.345Z] ----------------|---------|----------|---------|---------|----------------------
+[2026-12-06T17:18:38.345Z] File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s    
+[2026-12-06T17:18:38.345Z] ----------------|---------|----------|---------|---------|----------------------
+[2026-12-06T17:18:38.345Z] All files       |   92.68 |    80.99 |   92.53 |   94.73 |                      
+[2026-12-06T17:18:38.345Z]  src            |    97.5 |    93.75 |   96.96 |     100 |                      
+[2026-12-06T17:18:38.345Z]   App.jsx       |     100 |     90.9 |     100 |     100 | 13                   
+[2026-12-06T17:18:38.345Z]   api.js        |   97.29 |      100 |   95.23 |     100 |                      
+[2026-12-06T17:18:38.345Z]   auth.jsx      |   97.05 |       75 |     100 |     100 | 50                   
+[2026-12-06T17:18:38.345Z]  src/components |     100 |     87.5 |     100 |     100 |                      
+[2026-12-06T17:18:38.345Z]   Shell.jsx     |     100 |     87.5 |     100 |     100 | 22                   
+[2026-12-06T17:18:38.345Z]  src/pages      |   91.35 |    79.25 |    90.9 |    93.2 |                      
+[2026-12-06T17:18:38.345Z]   Admin.jsx     |    95.6 |    88.67 |   90.69 |   95.52 | 120-121,124          
+[2026-12-06T17:18:38.345Z]   Dashboard.jsx |     100 |       80 |     100 |     100 | 22,28                
+[2026-12-06T17:18:38.345Z]   Exam.jsx      |   86.74 |    70.05 |   86.11 |      90 | ...0,100-104,179-181 
+[2026-12-06T17:18:38.345Z]   History.jsx   |     100 |      100 |     100 |     100 |                      
+[2026-12-06T17:18:38.345Z]   Login.jsx     |     100 |    96.87 |     100 |     100 | 21                   
+[2026-12-06T17:18:38.345Z] ----------------|---------|----------|---------|---------|----------------------
+[Pipeline] sh
+[2026-12-06T17:18:38.609Z] + npm run build --prefix client
+[2026-12-06T17:18:38.609Z] 
+[2026-12-06T17:18:38.609Z] > oep-client@0.1.0 build
+[2026-12-06T17:18:38.609Z] > vite build
+[2026-12-06T17:18:38.609Z] 
+[2026-12-06T17:18:38.859Z] [36mvite v8.3.5 [32mbuilding client environment for production...[36m[39m
+[2026-12-06T17:18:38.859Z] transforming...
+[2026-12-06T17:18:38.859Z] ✓ 32 modules transformed.
+[2026-12-06T17:18:38.859Z] rendering chunks...
+[2026-12-06T17:18:39.110Z] computing gzip size...
+[2026-12-06T17:18:39.110Z] dist/index.html                   0.53 kB │ gzip:  0.32 kB
+[2026-12-06T17:18:39.110Z] dist/assets/index-DpB68n9p.css   19.66 kB │ gzip:  5.38 kB
+[2026-12-06T17:18:39.110Z] dist/assets/index-B238oNPb.js   291.95 kB │ gzip: 90.53 kB
+[2026-12-06T17:18:39.110Z] 
+[2026-12-06T17:18:39.110Z] [32m✓ built in 191ms[39m
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Container deployment)
+[Pipeline] sh
+[2026-12-06T17:18:39.433Z] + docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml up --build -d --wait --wait-timeout 240
+[2026-12-06T17:18:39.433Z]  mongo Pulling 
+[2026-12-06T17:18:39.684Z]  ca2678b20700 Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  dd73b7dff09c Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  f5288e6265f3 Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  ece2966105df Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  be8bd401cb77 Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  21ac84f9ca5c Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  e7dcacb0816f Pulling fs layer 
+[2026-12-06T17:18:39.684Z]  e3a92d6db844 Pulling fs layer 
+[2026-12-06T17:18:39.936Z]  21ac84f9ca5c Download complete 
+[2026-12-06T17:18:39.936Z]  ece2966105df Download complete 
+[2026-12-06T17:18:39.936Z]  be8bd401cb77 Download complete 
+[2026-12-06T17:18:39.936Z]  e7dcacb0816f Download complete 
+[2026-12-06T17:18:39.936Z]  e3a92d6db844 Download complete 
+[2026-12-06T17:18:39.936Z]  dd73b7dff09c Download complete 
+[2026-12-06T17:18:39.936Z]  f5288e6265f3 Downloading [=>                                                 ]   7.34MB/304.6MB
+[2026-12-06T17:18:39.936Z]  ca2678b20700 Downloading [=================>                                 ]  10.49MB/29.74MB
+[2026-12-06T17:18:39.936Z]  f5288e6265f3 Downloading [=====>                                             ]  32.51MB/304.6MB
+[2026-12-06T17:18:39.936Z]  ca2678b20700 Download complete 
+[2026-12-06T17:18:39.936Z]  1872e150d3c4 Download complete 
+[2026-12-06T17:18:39.936Z]  a4c7e52d1052 Download complete 
+[2026-12-06T17:18:39.936Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.187Z]  f5288e6265f3 Downloading [=========>                                         ]  59.77MB/304.6MB
+[2026-12-06T17:18:40.187Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.187Z]  f5288e6265f3 Downloading [=============>                                     ]  81.79MB/304.6MB
+[2026-12-06T17:18:40.187Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.438Z]  f5288e6265f3 Downloading [=================>                                 ]    108MB/304.6MB
+[2026-12-06T17:18:40.438Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.438Z]  f5288e6265f3 Downloading [======================>                            ]  135.3MB/304.6MB
+[2026-12-06T17:18:40.438Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.438Z]  f5288e6265f3 Downloading [==========================>                        ]  162.5MB/304.6MB
+[2026-12-06T17:18:40.438Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.689Z]  f5288e6265f3 Downloading [===============================>                   ]  190.8MB/304.6MB
+[2026-12-06T17:18:40.689Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.689Z]  f5288e6265f3 Downloading [===================================>               ]  219.2MB/304.6MB
+[2026-12-06T17:18:40.689Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.939Z]  f5288e6265f3 Downloading [========================================>          ]  249.6MB/304.6MB
+[2026-12-06T17:18:40.939Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.939Z]  f5288e6265f3 Downloading [=============================================>     ]  277.9MB/304.6MB
+[2026-12-06T17:18:40.939Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:40.939Z]  f5288e6265f3 Downloading [==================================================>]  304.6MB/304.6MB
+[2026-12-06T17:18:40.939Z]  ca2678b20700 Extracting 1 s
+[2026-12-06T17:18:41.190Z]  f5288e6265f3 Downloading [==================================================>]  304.6MB/304.6MB
+[2026-12-06T17:18:41.190Z]  ca2678b20700 Extracting 2 s
+[2026-12-06T17:18:41.190Z]  f5288e6265f3 Downloading [==================================================>]  304.6MB/304.6MB
+[2026-12-06T17:18:41.190Z]  ca2678b20700 Pull complete 
+[2026-12-06T17:18:41.441Z]  f5288e6265f3 Downloading [==================================================>]  304.6MB/304.6MB
+[2026-12-06T17:18:41.441Z]  f5288e6265f3 Downloading [==================================================>]  304.6MB/304.6MB
+[2026-12-06T17:18:41.441Z]  f5288e6265f3 Download complete 
+[2026-12-06T17:18:41.441Z]  be8bd401cb77 Extracting 1 s
+[2026-12-06T17:18:41.441Z]  e3a92d6db844 Pull complete 
+[2026-12-06T17:18:41.691Z]  21ac84f9ca5c Pull complete 
+[2026-12-06T17:18:41.691Z]  ece2966105df Pull complete 
+[2026-12-06T17:18:41.691Z]  be8bd401cb77 Pull complete 
+[2026-12-06T17:18:41.691Z]  dd73b7dff09c Pull complete 
+[2026-12-06T17:18:41.691Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:41.691Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:41.942Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:41.942Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:41.942Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.193Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.193Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.443Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.444Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.444Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.694Z]  f5288e6265f3 Extracting 1 s
+[2026-12-06T17:18:42.694Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:42.945Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:42.945Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:42.945Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.196Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.196Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.447Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.447Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.447Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.698Z]  f5288e6265f3 Extracting 2 s
+[2026-12-06T17:18:43.698Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:43.948Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:43.948Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:43.948Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.199Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.199Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.450Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.450Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.450Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.702Z]  f5288e6265f3 Extracting 3 s
+[2026-12-06T17:18:44.702Z]  f5288e6265f3 Extracting 4 s
+[2026-12-06T17:18:44.952Z]  f5288e6265f3 Extracting 4 s
+[2026-12-06T17:18:44.952Z]  f5288e6265f3 Extracting 4 s
+[2026-12-06T17:18:44.952Z]  e7dcacb0816f Pull complete 
+[2026-12-06T17:18:44.952Z]  f5288e6265f3 Pull complete 
+[2026-12-06T17:18:44.952Z]  mongo Pulled 
+[2026-12-06T17:18:44.952Z] Compose now can delegate build to bake for better performances
+[2026-12-06T17:18:44.952Z] Just set COMPOSE_BAKE=true
+[2026-12-06T17:18:44.952Z] #0 building with "default" instance using docker driver
+[2026-12-06T17:18:44.952Z] 
+[2026-12-06T17:18:44.952Z] #1 [api internal] load build definition from Dockerfile
+[2026-12-06T17:18:45.203Z] #1 transferring dockerfile: 354B done
+[2026-12-06T17:18:45.203Z] #1 DONE 0.0s
+[2026-12-06T17:18:45.203Z] 
+[2026-12-06T17:18:45.203Z] #2 [api internal] load metadata for docker.io/library/node:22-bookworm-slim
+[2026-12-06T17:18:45.203Z] #2 DONE 0.2s
+[2026-12-06T17:18:45.453Z] 
+[2026-12-06T17:18:45.453Z] #3 [api internal] load .dockerignore
+[2026-12-06T17:18:45.453Z] #3 transferring context: 173B done
+[2026-12-06T17:18:45.453Z] #3 DONE 0.0s
+[2026-12-06T17:18:45.453Z] 
+[2026-12-06T17:18:45.453Z] #4 [api 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+[2026-12-06T17:18:45.453Z] #4 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+[2026-12-06T17:18:45.453Z] #4 CACHED
+[2026-12-06T17:18:45.453Z] 
+[2026-12-06T17:18:45.453Z] #5 [api internal] load build context
+[2026-12-06T17:18:45.453Z] #5 transferring context: 307.18kB 0.0s done
+[2026-12-06T17:18:45.453Z] #5 DONE 0.0s
+[2026-12-06T17:18:45.453Z] 
+[2026-12-06T17:18:45.453Z] #6 [api 2/7] WORKDIR /app
+[2026-12-06T17:18:47.936Z] #6 DONE 2.8s
+[2026-12-06T17:18:48.187Z] 
+[2026-12-06T17:18:48.187Z] #7 [api 3/7] COPY server/package.json server/package-lock.json ./
+[2026-12-06T17:18:48.187Z] #7 DONE 0.0s
+[2026-12-06T17:18:48.187Z] 
+[2026-12-06T17:18:48.187Z] #8 [api 4/7] RUN npm ci --omit=dev --no-audit --no-fund
+[2026-12-06T17:18:50.049Z] #8 1.839 
+[2026-12-06T17:18:50.049Z] #8 1.839 added 108 packages in 2s
+[2026-12-06T17:18:50.049Z] #8 1.840 npm notice
+[2026-12-06T17:18:50.049Z] #8 1.840 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+[2026-12-06T17:18:50.049Z] #8 1.840 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T17:18:50.049Z] #8 1.840 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T17:18:50.049Z] #8 1.840 npm notice
+[2026-12-06T17:18:50.049Z] #8 DONE 2.0s
+[2026-12-06T17:18:50.300Z] 
+[2026-12-06T17:18:50.300Z] #9 [api 5/7] COPY server/src ./src
+[2026-12-06T17:18:50.300Z] #9 DONE 0.0s
+[2026-12-06T17:18:50.300Z] 
+[2026-12-06T17:18:50.300Z] #10 [api 6/7] COPY server/scripts ./scripts
+[2026-12-06T17:18:50.300Z] #10 DONE 0.0s
+[2026-12-06T17:18:50.300Z] 
+[2026-12-06T17:18:50.300Z] #11 [api 7/7] RUN mkdir -p /app/logs && chown node:node /app/logs
+[2026-12-06T17:18:50.300Z] #11 DONE 0.2s
+[2026-12-06T17:18:50.551Z] 
+[2026-12-06T17:18:50.551Z] #12 [api] exporting to image
+[2026-12-06T17:18:50.551Z] #12 exporting layers
+[2026-12-06T17:18:51.102Z] #12 exporting layers 0.8s done
+[2026-12-06T17:18:51.352Z] #12 exporting manifest sha256:9f11849bd70a5381a95773307fae08cdcb03928bd2709ab31be41c93563ef176 done
+[2026-12-06T17:18:51.352Z] #12 exporting config sha256:fabab18dad7ce1465bdcb6f5fcf8c9d258fb34466729c5c03f77cd4ab40b76a0 done
+[2026-12-06T17:18:51.352Z] #12 exporting attestation manifest sha256:4d7a3ae0e3e81ae40956b6bb6113a76bb042c199a95f8a5ae06a0116556e9b63 done
+[2026-12-06T17:18:51.352Z] #12 exporting manifest list sha256:02bb22bb20f1b4e2a18aa9cf825a5c6f52f307d91ce8982c13a3e01681ba9c6a done
+[2026-12-06T17:18:51.352Z] #12 naming to docker.io/library/oep-validation-api:latest done
+[2026-12-06T17:18:51.352Z] #12 unpacking to docker.io/library/oep-validation-api:latest
+[2026-12-06T17:18:51.603Z] #12 unpacking to docker.io/library/oep-validation-api:latest 0.5s done
+[2026-12-06T17:18:51.603Z] #12 DONE 1.3s
+[2026-12-06T17:18:51.603Z] 
+[2026-12-06T17:18:51.603Z] #13 [api] resolving provenance for metadata file
+[2026-12-06T17:18:51.603Z] #13 DONE 0.0s
+[2026-12-06T17:18:51.853Z] 
+[2026-12-06T17:18:51.853Z] #14 [web internal] load build definition from Dockerfile
+[2026-12-06T17:18:51.853Z] #14 transferring dockerfile: 435B done
+[2026-12-06T17:18:51.853Z] #14 DONE 0.0s
+[2026-12-06T17:18:51.853Z] 
+[2026-12-06T17:18:51.853Z] #2 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+[2026-12-06T17:18:51.853Z] #2 DONE 0.2s
+[2026-12-06T17:18:51.853Z] 
+[2026-12-06T17:18:51.853Z] #15 [web internal] load metadata for docker.io/library/nginx:stable-alpine
+[2026-12-06T17:18:52.104Z] #15 DONE 0.3s
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #16 [web internal] load .dockerignore
+[2026-12-06T17:18:52.104Z] #16 transferring context: 173B done
+[2026-12-06T17:18:52.104Z] #16 DONE 0.0s
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #4 [web build 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+[2026-12-06T17:18:52.104Z] #4 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+[2026-12-06T17:18:52.104Z] #4 DONE 0.0s
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #17 [web internal] load build context
+[2026-12-06T17:18:52.104Z] #17 transferring context: 171.10kB done
+[2026-12-06T17:18:52.104Z] #17 DONE 0.0s
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #6 [web build 2/6] WORKDIR /app
+[2026-12-06T17:18:52.104Z] #6 CACHED
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #18 [web build 3/6] COPY client/package.json client/package-lock.json ./
+[2026-12-06T17:18:52.104Z] #18 DONE 0.1s
+[2026-12-06T17:18:52.104Z] 
+[2026-12-06T17:18:52.104Z] #19 [web stage-1 1/4] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+[2026-12-06T17:18:52.104Z] #19 resolve docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 0.0s done
+[2026-12-06T17:18:52.355Z] #19 sha256:4e8f70fb44a1cb0319c24d4d976222eac3e6349c497b411ea1c43f89ddf2df5c 1.40kB / 1.40kB 0.1s done
+[2026-12-06T17:18:52.355Z] #19 sha256:9ef7ac29ea91ed642e7c38d283b1a160f3495aacefb05cbbbc1d0ec5020b26f1 403B / 403B 0.1s done
+[2026-12-06T17:18:52.355Z] #19 sha256:a15837cd02797909a490856082cd67a5bfff5ce5d47040cef79db4dd6dec7e93 1.21kB / 1.21kB 0.1s done
+[2026-12-06T17:18:52.355Z] #19 sha256:0a2538e70241bba5e84b43c1f75b3486c473adcde07c6a597a9832f0cb5d8f28 963B / 963B 0.0s done
+[2026-12-06T17:18:52.355Z] #19 sha256:1744e1e40983ded3e58a36699312ea020289609eb194f736477af13003b0ca19 629B / 629B 0.0s done
+[2026-12-06T17:18:52.355Z] #19 sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752 11.53MB / 20.31MB 0.2s
+[2026-12-06T17:18:52.355Z] #19 sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752 20.31MB / 20.31MB 0.2s done
+[2026-12-06T17:18:52.355Z] #19 sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542 4.36MB / 4.36MB 0.1s done
+[2026-12-06T17:18:52.355Z] #19 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.1s done
+[2026-12-06T17:18:52.355Z] #19 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+[2026-12-06T17:18:52.355Z] #19 DONE 0.4s
+[2026-12-06T17:18:52.355Z] 
+[2026-12-06T17:18:52.355Z] #20 [web build 4/6] RUN npm ci --no-audit --no-fund
+[2026-12-06T17:18:52.605Z] #20 ...
+[2026-12-06T17:18:52.605Z] 
+[2026-12-06T17:18:52.605Z] #19 [web stage-1 1/4] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+[2026-12-06T17:18:52.605Z] #19 extracting sha256:6b9af336fec6bf10b7acd9efa877628437ecfe6ab03068369362469177b29542 0.1s done
+[2026-12-06T17:18:52.606Z] #19 DONE 0.5s
+[2026-12-06T17:18:52.856Z] 
+[2026-12-06T17:18:52.856Z] #19 [web stage-1 1/4] FROM docker.io/library/nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
+[2026-12-06T17:18:52.856Z] #19 extracting sha256:1744e1e40983ded3e58a36699312ea020289609eb194f736477af13003b0ca19 done
+[2026-12-06T17:18:52.857Z] #19 extracting sha256:0a2538e70241bba5e84b43c1f75b3486c473adcde07c6a597a9832f0cb5d8f28 done
+[2026-12-06T17:18:52.857Z] #19 extracting sha256:9ef7ac29ea91ed642e7c38d283b1a160f3495aacefb05cbbbc1d0ec5020b26f1 done
+[2026-12-06T17:18:52.857Z] #19 extracting sha256:a15837cd02797909a490856082cd67a5bfff5ce5d47040cef79db4dd6dec7e93 done
+[2026-12-06T17:18:52.857Z] #19 extracting sha256:4e8f70fb44a1cb0319c24d4d976222eac3e6349c497b411ea1c43f89ddf2df5c done
+[2026-12-06T17:18:52.857Z] #19 extracting sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752
+[2026-12-06T17:18:53.108Z] #19 extracting sha256:b127155b7468a9639b8a508e849bf4a8cdd9cbe6c960ddb62381cc03fe7c6752 0.4s done
+[2026-12-06T17:18:53.108Z] #19 DONE 0.9s
+[2026-12-06T17:18:53.108Z] 
+[2026-12-06T17:18:53.108Z] #20 [web build 4/6] RUN npm ci --no-audit --no-fund
+[2026-12-06T17:18:53.659Z] #20 ...
+[2026-12-06T17:18:53.659Z] 
+[2026-12-06T17:18:53.659Z] #21 [web stage-1 2/4] RUN apk add --no-cache curl
+[2026-12-06T17:18:53.659Z] #21 0.628 OK: 59.1 MiB in 71 packages
+[2026-12-06T17:18:53.659Z] #21 DONE 0.8s
+[2026-12-06T17:18:53.909Z] 
+[2026-12-06T17:18:53.910Z] #22 [web stage-1 3/4] COPY client/nginx.https.conf /etc/nginx/conf.d/default.conf
+[2026-12-06T17:18:53.910Z] #22 DONE 0.0s
+[2026-12-06T17:18:53.910Z] 
+[2026-12-06T17:18:53.910Z] #20 [web build 4/6] RUN npm ci --no-audit --no-fund
+[2026-12-06T17:18:55.771Z] #20 3.294 
+[2026-12-06T17:18:55.772Z] #20 3.294 added 117 packages in 3s
+[2026-12-06T17:18:55.772Z] #20 3.295 npm notice
+[2026-12-06T17:18:55.772Z] #20 3.295 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+[2026-12-06T17:18:55.772Z] #20 3.295 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T17:18:55.772Z] #20 3.295 npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T17:18:55.772Z] #20 3.295 npm notice
+[2026-12-06T17:18:55.772Z] #20 DONE 3.5s
+[2026-12-06T17:18:55.772Z] 
+[2026-12-06T17:18:55.772Z] #23 [web build 5/6] COPY client/ ./
+[2026-12-06T17:18:55.772Z] #23 DONE 0.1s
+[2026-12-06T17:18:55.772Z] 
+[2026-12-06T17:18:55.772Z] #24 [web build 6/6] RUN npm run build
+[2026-12-06T17:18:56.022Z] #24 0.239 
+[2026-12-06T17:18:56.022Z] #24 0.239 > oep-client@0.1.0 build
+[2026-12-06T17:18:56.022Z] #24 0.239 > vite build
+[2026-12-06T17:18:56.022Z] #24 0.239 
+[2026-12-06T17:18:56.273Z] #24 0.446 vite v8.3.5 building client environment for production...
+[2026-12-06T17:18:56.273Z] #24 0.461 transforming...
+[2026-12-06T17:18:56.273Z] #24 0.556 ✓ 32 modules transformed.
+[2026-12-06T17:18:56.523Z] #24 0.586 rendering chunks...
+[2026-12-06T17:18:56.523Z] #24 0.631 computing gzip size...
+[2026-12-06T17:18:56.523Z] #24 0.636 dist/index.html                   0.53 kB │ gzip:  0.32 kB
+[2026-12-06T17:18:56.523Z] #24 0.636 dist/assets/index-DpB68n9p.css   19.66 kB │ gzip:  5.38 kB
+[2026-12-06T17:18:56.523Z] #24 0.636 dist/assets/index-B1O2qtqK.js   291.93 kB │ gzip: 90.53 kB
+[2026-12-06T17:18:56.523Z] #24 0.636 
+[2026-12-06T17:18:56.523Z] #24 0.637 ✓ built in 190ms
+[2026-12-06T17:18:56.523Z] #24 DONE 0.7s
+[2026-12-06T17:18:56.523Z] 
+[2026-12-06T17:18:56.523Z] #25 [web stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+[2026-12-06T17:18:56.523Z] #25 DONE 0.0s
+[2026-12-06T17:18:56.523Z] 
+[2026-12-06T17:18:56.523Z] #26 [web] exporting to image
+[2026-12-06T17:18:56.523Z] #26 exporting layers 0.1s done
+[2026-12-06T17:18:56.774Z] #26 exporting manifest sha256:07ce879c28d77639672405087859d30e942577d8c58b8499ae7debd028fa3e96 done
+[2026-12-06T17:18:56.774Z] #26 exporting config sha256:148f496e9d9d881320721f26e29c8e1ac5194bdd3c2fdf71899c37023eedc179 done
+[2026-12-06T17:18:56.774Z] #26 exporting attestation manifest sha256:8f5a26993832a4046e2b5f8ded24453be0c43566c4dff500746c93dac59c9e3a done
+[2026-12-06T17:18:56.774Z] #26 exporting manifest list sha256:204c4188822017b38b4e55d76589c695b2acc9deec5669954fc7f29fe6890e77 done
+[2026-12-06T17:18:56.774Z] #26 naming to docker.io/library/oep-validation-web:latest done
+[2026-12-06T17:18:56.774Z] #26 unpacking to docker.io/library/oep-validation-web:latest 0.0s done
+[2026-12-06T17:18:56.774Z] #26 DONE 0.1s
+[2026-12-06T17:18:56.774Z] 
+[2026-12-06T17:18:56.774Z] #27 [web] resolving provenance for metadata file
+[2026-12-06T17:18:56.774Z] #27 DONE 0.0s
+[2026-12-06T17:18:56.774Z]  api  Built
+[2026-12-06T17:18:56.774Z]  web  Built
+[2026-12-06T17:18:56.774Z]  Network oep-validation_default  Creating
+[2026-12-06T17:18:56.774Z]  Network oep-validation_default  Created
+[2026-12-06T17:18:56.774Z]  Volume "oep-validation_api-logs"  Creating
+[2026-12-06T17:18:56.774Z]  Volume "oep-validation_api-logs"  Created
+[2026-12-06T17:18:56.774Z]  Volume "oep-validation_mongo-data"  Creating
+[2026-12-06T17:18:56.774Z]  Volume "oep-validation_mongo-data"  Created
+[2026-12-06T17:18:56.774Z]  Container oep-validation-mongo-1  Creating
+[2026-12-06T17:18:56.774Z]  Container oep-validation-mongo-1  Created
+[2026-12-06T17:18:56.774Z]  Container oep-validation-api-1  Creating
+[2026-12-06T17:18:56.774Z]  Container oep-validation-api-1  Created
+[2026-12-06T17:18:56.774Z]  Container oep-validation-web-1  Creating
+[2026-12-06T17:18:57.025Z]  Container oep-validation-web-1  Created
+[2026-12-06T17:18:57.025Z]  Container oep-validation-mongo-1  Starting
+[2026-12-06T17:18:57.025Z]  Container oep-validation-mongo-1  Started
+[2026-12-06T17:18:57.025Z]  Container oep-validation-mongo-1  Waiting
+[2026-12-06T17:19:03.506Z]  Container oep-validation-mongo-1  Healthy
+[2026-12-06T17:19:03.506Z]  Container oep-validation-api-1  Starting
+[2026-12-06T17:19:03.506Z]  Container oep-validation-api-1  Started
+[2026-12-06T17:19:03.506Z]  Container oep-validation-api-1  Waiting
+[2026-12-06T17:19:08.702Z]  Container oep-validation-api-1  Healthy
+[2026-12-06T17:19:08.702Z]  Container oep-validation-web-1  Starting
+[2026-12-06T17:19:08.702Z]  Container oep-validation-web-1  Started
+[2026-12-06T17:19:08.702Z]  Container oep-validation-api-1  Waiting
+[2026-12-06T17:19:08.702Z]  Container oep-validation-web-1  Waiting
+[2026-12-06T17:19:08.702Z]  Container oep-validation-mongo-1  Waiting
+[2026-12-06T17:19:08.953Z]  Container oep-validation-api-1  Healthy
+[2026-12-06T17:19:08.953Z]  Container oep-validation-mongo-1  Healthy
+[2026-12-06T17:19:14.149Z]  Container oep-validation-web-1  Healthy
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Submission package)
+[Pipeline] sh
+[2026-12-06T17:19:14.461Z] + node scripts/check-submission.cjs
+[2026-12-06T17:19:14.461Z] Submission files, safe evidence, coverage thresholds, backlog fields and video containers verified. Human review/acceptance remains separate.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Database integration)
+[Pipeline] sh
+[2026-12-06T17:19:14.774Z] + node server/scripts/test-results-integration.js
+[2026-12-06T17:19:15.026Z] TAP version 13
+[2026-12-06T17:19:15.026Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.026Z] (Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z] [audit] FORBIDDEN INSUFFICIENT_ROLE /api/reports/exams/6b1599128d26f78c2b1e6517 req=d6f02c3e-267b-40a3-b053-f1b037ee955d
+[2026-12-06T17:19:15.277Z] # Subtest: results against isolated real MongoDB
+[2026-12-06T17:19:15.277Z]     # Subtest: persists one result under concurrent submissions and prevents subsequent saves
+[2026-12-06T17:19:15.277Z]     ok 1 - persists one result under concurrent submissions and prevents subsequent saves
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 138.671342
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z]     # Subtest: snapshot grading survives bank changes and disabled questions
+[2026-12-06T17:19:15.277Z]     ok 2 - snapshot grading survives bank changes and disabled questions
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 18.082475
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z] [audit] FORBIDDEN FORBIDDEN /api/attempts/6b1599138d26f78c2b1e6565/submit req=32961845-7517-4830-af80-4b2ea37bfc33
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z]     # Subtest: history finalizes overdue attempts, and unrelated students cannot submit them
+[2026-12-06T17:19:15.277Z]     ok 3 - history finalizes overdue attempts, and unrelated students cannot submit them
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 22.451139
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z]     # Subtest: failed grading leaves the attempt retryable without a partial result
+[2026-12-06T17:19:15.277Z]     ok 4 - failed grading leaves the attempt retryable without a partial result
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 14.181537
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z]     # Subtest: reading an overdue attempt persists its final score and rejects later answers
+[2026-12-06T17:19:15.277Z]     ok 5 - reading an overdue attempt persists its final score and rejects later answers
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 24.888165
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z]     # Subtest: invalid option and review values never modify persisted answers
+[2026-12-06T17:19:15.277Z]     ok 6 - invalid option and review values never modify persisted answers
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 42.751196
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z]     # Subtest: deadline sweep finalizes an attempt without a browser request
+[2026-12-06T17:19:15.277Z]     ok 7 - deadline sweep finalizes an attempt without a browser request
+[2026-12-06T17:19:15.277Z]       ---
+[2026-12-06T17:19:15.277Z]       duration_ms: 18.288724
+[2026-12-06T17:19:15.277Z]       type: 'test'
+[2026-12-06T17:19:15.277Z]       ...
+[2026-12-06T17:19:15.277Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.277Z]     # Subtest: backfilling a previously submitted attempt preserves its submission time
+[2026-12-06T17:19:15.277Z]     ok 8 - backfilling a previously submitted attempt preserves its submission time
+[2026-12-06T17:19:15.278Z]       ---
+[2026-12-06T17:19:15.278Z]       duration_ms: 11.239446
+[2026-12-06T17:19:15.278Z]       type: 'test'
+[2026-12-06T17:19:15.278Z]       ...
+[2026-12-06T17:19:15.278Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.278Z] (node:1570) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+[2026-12-06T17:19:15.278Z]     # Subtest: concurrent save and submit preserve the winning committed state
+[2026-12-06T17:19:15.278Z]     ok 9 - concurrent save and submit preserve the winning committed state
+[2026-12-06T17:19:15.278Z]       ---
+[2026-12-06T17:19:15.278Z]       duration_ms: 22.090905
+[2026-12-06T17:19:15.278Z]       type: 'test'
+[2026-12-06T17:19:15.278Z]       ...
+[2026-12-06T17:19:15.278Z]     # Subtest: local attempt read load probe
+[2026-12-06T17:19:15.278Z]     ok 10 - local attempt read load probe # SKIP
+[2026-12-06T17:19:15.278Z]       ---
+[2026-12-06T17:19:15.278Z]       duration_ms: 0.262802
+[2026-12-06T17:19:15.278Z]       type: 'test'
+[2026-12-06T17:19:15.278Z]       ...
+[2026-12-06T17:19:15.278Z]     1..10
+[2026-12-06T17:19:15.278Z] ok 1 - results against isolated real MongoDB
+[2026-12-06T17:19:15.278Z]   ---
+[2026-12-06T17:19:15.278Z]   duration_ms: 404.8273
+[2026-12-06T17:19:15.278Z]   type: 'suite'
+[2026-12-06T17:19:15.278Z]   ...
+[2026-12-06T17:19:15.278Z] 1..1
+[2026-12-06T17:19:15.278Z] # tests 10
+[2026-12-06T17:19:15.278Z] # suites 1
+[2026-12-06T17:19:15.278Z] # pass 9
+[2026-12-06T17:19:15.278Z] # fail 0
+[2026-12-06T17:19:15.278Z] # cancelled 0
+[2026-12-06T17:19:15.278Z] # skipped 1
+[2026-12-06T17:19:15.278Z] # todo 0
+[2026-12-06T17:19:15.278Z] # duration_ms 412.176979
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (System validation)
+[Pipeline] sh
+[2026-12-06T17:19:15.828Z] + docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml exec -T -e ADMIN_EMAIL -e ADMIN_PASSWORD api npm run seed:users
+[2026-12-06T17:19:16.078Z] 
+[2026-12-06T17:19:16.078Z] > oep-server@0.1.0 seed:users
+[2026-12-06T17:19:16.078Z] > node scripts/seed-users.js
+[2026-12-06T17:19:16.078Z] 
+[2026-12-06T17:19:16.078Z] ◇ injected env (0) from .env
+[2026-12-06T17:19:16.631Z] create Administrator: ci-admin@oep.test
+[2026-12-06T17:19:16.631Z] npm notice
+[2026-12-06T17:19:16.631Z] npm notice New major version of npm available! 10.9.9 -> 12.2.3
+[2026-12-06T17:19:16.631Z] npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+[2026-12-06T17:19:16.631Z] npm notice To update run: npm install -g npm@12.2.3
+[2026-12-06T17:19:16.631Z] npm notice
+[Pipeline] sh
+[2026-12-06T17:19:16.897Z] + node scripts/deployment-smoke.cjs
+[2026-12-06T17:19:17.147Z] {
+[2026-12-06T17:19:17.147Z]   "timestamp": "2026-12-06T17:19:17.146Z",
+[2026-12-06T17:19:17.147Z]   "target": "https://localhost:8443",
+[2026-12-06T17:19:17.147Z]   "checks": [
+[2026-12-06T17:19:17.147Z]     "database readiness",
+[2026-12-06T17:19:17.147Z]     "frontend and SPA routes",
+[2026-12-06T17:19:17.147Z]     "authentication and role isolation",
+[2026-12-06T17:19:17.147Z]     "question lifecycle",
+[2026-12-06T17:19:17.148Z]     "scheduled attempts, safe questions, answer save and reconnect",
+[2026-12-06T17:19:17.148Z]     "immutable submission, scoring, history and reports"
+[2026-12-06T17:19:17.148Z]   ],
+[2026-12-06T17:19:17.148Z]   "passed": true
+[2026-12-06T17:19:17.148Z] }
+[Pipeline] sh
+[2026-12-06T17:19:17.658Z] + node scripts/security-validation.cjs
+[2026-12-06T17:19:18.569Z] {
+[2026-12-06T17:19:18.569Z]   "timestamp": "2026-12-06T17:19:18.372Z",
+[2026-12-06T17:19:18.569Z]   "target": "https://localhost:8443",
+[2026-12-06T17:19:18.569Z]   "seed": 20261120,
+[2026-12-06T17:19:18.569Z]   "requests": 298,
+[2026-12-06T17:19:18.569Z]   "passed": true,
+[2026-12-06T17:19:18.569Z]   "checks": [
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P01",
+[2026-12-06T17:19:18.569Z]       "description": "Public registration cannot grant Administrator",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Both role-injection fixtures remained Students",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P02",
+[2026-12-06T17:19:18.569Z]       "description": "Unauthenticated and tampered-token requests rejected",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P03",
+[2026-12-06T17:19:18.569Z]       "description": "Student role cannot list protected data or mutate questions/exams",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P04",
+[2026-12-06T17:19:18.569Z]       "description": "Another student cannot read, write or submit the owner attempt",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P05",
+[2026-12-06T17:19:18.569Z]       "description": "Question text stays JSON data and answer keys remain private",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-P06",
+[2026-12-06T17:19:18.569Z]       "description": "Malformed JSON and oversized bodies have bounded safe errors",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-F01",
+[2026-12-06T17:19:18.569Z]       "description": "Seeded nested operator and prototype-key JSON/query fuzz corpus",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-F02",
+[2026-12-06T17:19:18.569Z]       "description": "Wrong-type authentication fields rejected before database access",
+[2026-12-06T17:19:18.569Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.569Z]       "status": "PASS"
+[2026-12-06T17:19:18.569Z]     },
+[2026-12-06T17:19:18.569Z]     {
+[2026-12-06T17:19:18.569Z]       "id": "SEC-F03",
+[2026-12-06T17:19:18.570Z]       "description": "Malformed resource identifiers return 404 without server exceptions",
+[2026-12-06T17:19:18.570Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.570Z]       "status": "PASS"
+[2026-12-06T17:19:18.570Z]     },
+[2026-12-06T17:19:18.570Z]     {
+[2026-12-06T17:19:18.570Z]       "id": "SEC-P07",
+[2026-12-06T17:19:18.570Z]       "description": "Cross-owner results denied and final results resist later writes",
+[2026-12-06T17:19:18.570Z]       "actualResult": "Expected responses and invariants observed",
+[2026-12-06T17:19:18.570Z]       "status": "PASS"
+[2026-12-06T17:19:18.570Z]     }
+[2026-12-06T17:19:18.570Z]   ],
+[2026-12-06T17:19:18.570Z]   "scope": "Bounded regression and seeded API fuzzing on an isolated test deployment; not an independent penetration-test certification."
+[2026-12-06T17:19:18.570Z] }
+[Pipeline] sh
+[2026-12-06T17:19:18.836Z] + node scripts/measure-deployment.cjs
+[2026-12-06T17:19:50.769Z] performance.json recorded
+[2026-12-06T17:21:27.016Z] availability.jsonl recorded
+[Pipeline] sh
+[2026-12-06T17:21:27.281Z] + docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml cp api:/app/logs/audit.log .local/reports/application-audit.jsonl
+[2026-12-06T17:21:27.282Z]  oep-validation-api-1 copy oep-validation-api-1:/app/logs/audit.log to .local/reports/application-audit.jsonl Copying
+[2026-12-06T17:21:27.282Z]  oep-validation-api-1 copy oep-validation-api-1:/app/logs/audit.log to .local/reports/application-audit.jsonl Copied
+[Pipeline] sh
+[2026-12-06T17:21:27.544Z] + node scripts/verify-audit.cjs
+[2026-12-06T17:21:27.545Z] {"eventCount":17,"secretExposure":false,"eventTypes":["LOGIN_FAILED","UNAUTHENTICATED","FORBIDDEN"],"passed":true}
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] sh
+[2026-12-06T17:21:27.912Z] + docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml logs --no-color
+[Pipeline] archiveArtifacts
+[2026-12-06T17:21:28.177Z] Archiving artifacts
+[Pipeline] sh
+[2026-12-06T17:21:28.451Z] + docker compose -f compose.yaml -f compose.ci.yaml -f compose.https.yaml down --volumes --remove-orphans
+[2026-12-06T17:21:28.451Z]  Container oep-validation-web-1  Stopping
+[2026-12-06T17:21:28.451Z]  Container oep-validation-web-1  Stopped
+[2026-12-06T17:21:28.451Z]  Container oep-validation-web-1  Removing
+[2026-12-06T17:21:28.451Z]  Container oep-validation-web-1  Removed
+[2026-12-06T17:21:28.451Z]  Container oep-validation-api-1  Stopping
+[2026-12-06T17:21:40.549Z]  Container oep-validation-api-1  Stopped
+[2026-12-06T17:21:40.549Z]  Container oep-validation-api-1  Removing
+[2026-12-06T17:21:40.549Z]  Container oep-validation-api-1  Removed
+[2026-12-06T17:21:40.549Z]  Container oep-validation-mongo-1  Stopping
+[2026-12-06T17:21:40.549Z]  Container oep-validation-mongo-1  Stopped
+[2026-12-06T17:21:40.549Z]  Container oep-validation-mongo-1  Removing
+[2026-12-06T17:21:40.549Z]  Container oep-validation-mongo-1  Removed
+[2026-12-06T17:21:40.549Z]  Volume oep-validation_api-logs  Removing
+[2026-12-06T17:21:40.549Z]  Volume oep-validation_mongo-data  Removing
+[2026-12-06T17:21:40.549Z]  Network oep-validation_default  Removing
+[2026-12-06T17:21:40.549Z]  Volume oep-validation_api-logs  Removed
+[2026-12-06T17:21:40.549Z]  Volume oep-validation_mongo-data  Removed
+[2026-12-06T17:21:40.549Z]  Network oep-validation_default  Removed
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // ws
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
