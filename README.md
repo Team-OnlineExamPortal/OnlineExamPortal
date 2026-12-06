@@ -1,101 +1,64 @@
-# Online Exam Portal  
+# Final submission package
 
-**Web-Based Examination, Question Bank and Result Management System**
- 
-Project ID: OEP-2026-13 | Team 13 (G-13) | UE24CS341A — Software Engineering, V Semester
- 
-## Team
- 
-| Member | SRN | Module |
-|---|---|---|
-| Saikavin S | PES1UG24CS402 | Authentication & Administration |
-| Samarth Kotian | PES1UG24CS406 | Question Bank & Exam Evaluation |
-| Samrudh C Patil | PES1UG24CS417 | Exam Management & Attempt Processing |
-| Satyam Goyal | PES1UG24CS424 | Student Examination & Performance |
- 
-## Description
- 
-The Online Exam Portal is a web-based examination management system designed for educational institutions. It digitizes the examination workflow from question-bank preparation and exam scheduling to timed student attempts, automatic evaluation, result generation and performance reporting. The system provides a centralized, secure and manageable platform for students and examination administrators/faculty.
- 
-## Scope
- 
-**In scope:** registration/login with role-based access, categorized MCQ question bank, exam creation and scheduling, randomized question selection, timed attempts with navigation and auto-save, automatic submission on time expiry, objective scoring, student result history, and administrator reports.
- 
-**Out of scope:** AI/webcam proctoring, subjective-answer grading, ERP integration, native mobile apps, and live invigilation.
- 
-## Tech stack
- 
-- **Frontend:** React.js
-- **Backend:** Node.js + Express.js
-- **Database:** MongoDB
-- **Auth:** JWT
-- **CI/CD:** GitHub Actions / Jenkins
-- **Containerization:** Docker
-## Project structure
- 
-```
-online-exam-portal/
-├── client/          # React frontend
-├── server/          # Node.js/Express backend
-├── docs/            # SRS, SAD, STP and other deliverables
-├── .gitignore
-└── README.md
-```
- 
-## Development methodology
- 
-Agile (Scrum). The original six-sprint plan was reduced to **two sprints at the professor's request**; see [docs/deviations.md](docs/deviations.md) and the [schedule/Gantt chart](docs/gantt-and-schedule.md). See `docs/` for the full SRS, SAD, STP and sprint plan.
- 
-## Getting started
- 
-From the project root, run:
+Prepared **5 December 2026** against the supplied Level 3 reference ZIP.
+The canonical source checkout is the repository root containing this directory.
+The older OnlineExamPortal-Team13 folder is a separate starter copy and is not the
+validated release described here.
 
-```bash
-npm start
-```
+## Read and present
 
-Open **http://localhost:5173**. Choose **Create account** to register a student.
-Press **Ctrl+C** to stop the project.
+- **[Complete delivery ZIP](OEP-2026-13_Final_Delivery_2026-12-05.zip)**: tracked
+  source and submission files at revision `1b8696202e69eecda644f7bfecb385644479b9a1`.
+  SHA-256: `87858401f287c3c2c10ace7e58018991875d2dfc7ec4661bcbb60c50298b0ecd`.
+  The archive excludes local secrets, database files and installed dependencies.
 
-The launcher installs locked dependencies on first use, generates a persistent local
-signing secret, starts MongoDB, and launches the API and frontend. Later starts reuse
-the installed dependencies and saved database. Node.js 22.12+ and MongoDB Community
-Server must be installed.
+- **OEP-2026-13_Complete_Submission.pdf**: consolidated submission with the current
+  release summary, original synopsis/SRS/design/planned STP, executed STP addendum,
+  test reports, maintenance and verified Agile evidence. Older planned/approval
+  labels remain in the preserved baseline; current execution and pending acceptance
+  are stated in the addenda.
+- **final-presentation.pdf**: eleven-slide presentation matching the editable
+  [editable presentation](final-presentation.pptx).
+- **validation-report.pdf**: fresh unit/integration/static-analysis/coverage report
+  and deployed system/security evidence, with dates and source revisions.
+- **agile-evidence.md**: verified public backlog, story points, sprint assignments,
+  contribution history and an actual historical review.
+- **field-layouts.xlsx**: schema field types, required flags, length/constraints and
+  report requirements, taken from the implemented models and APIs.
+- **evidence/**: safe raw text/JSON reports and contribution/backlog snapshots.
+- **../videos/**: one-minute and two-minute retrospective working-product videos,
+  visibly dated 5 December 2026. They do not reconstruct historical sprint timing.
+- **../demo-plan.md**: fifteen-minute live demonstration and code explanation plan.
+- **../requirements-traceability.md**, **../security-validation-plan.md** and
+  **../maintenance-plan.md**: current implementation, security and operations detail.
 
-MongoDB is detected on PATH or in the standard Windows installation directory.
-Set `OEP_MONGOD` for another installation path. Database files are stored outside
-the checkout and OneDrive, under the operating system's local application data
-directory. Generated settings in `.local/` are git-ignored.
+## Added 6 December 2026 (completeness pass)
 
-Existing environment variables and `server/.env` settings are supported. If
-`MONGO_URI` is configured, the launcher connects to that database instead of
-starting a local MongoDB process. Defaults are API port 5000, frontend port 5173,
-and local database port 27018. Set `PORT`, `OEP_CLIENT_PORT`, or `OEP_MONGO_PORT`
-to change them.
+- **OEP-2026-13_Final_Report_Addendum.pdf**: validation areas, defect summary, captioned figures, maintenance categories, conclusion, limitations and future work.
+- **final-presentation.pptx** (editable, 13 slides) and a text-bearing `final-presentation.pdf`.
+- **test-cases.xlsx** / [../test-cases.md](../test-cases.md): 187 typed Unit/Integration/System cases, at least 8 per functional requirement, with actual results.
+- [../github-evidence.md](../github-evidence.md) (live GitHub facts read on 6 Dec), [../deviations.md](../deviations.md) (six sprints reduced to two at the professor's request), [../gantt-and-schedule.md](../gantt-and-schedule.md), [../static-analysis-report.md](../static-analysis-report.md), [../postman/](../postman/README.md), [../screenshots/README.md](../screenshots/README.md), `../../RELEASE_NOTES.md`.
 
-The browser interface supports students and administrators. Administrator sign-in
-opens question management, exam scheduling and result reports. See [server/README.md](server/README.md) for
-administrator setup and [client/README.md](client/README.md) for frontend details.
+## Release and acceptance
 
-## Validation and submission
+The consolidated pull request #76 preserved the original feature history. It was approved
+by teammate Saikavin-S and merged to main on 6 December 2026 (merge commit `e3325ef`). Closed
+earlier PRs #59-#74 did not merge their work into main; #76 carried it. Live facts are in
+[../github-evidence.md](../github-evidence.md).
 
-Start with the [complete final submission package](docs/final-submission/README.md),
-including the consolidated PDF, final presentation, fresh reports, verified backlog
-evidence and dated retrospective sprint recordings.
+The test load and two-minute availability measurement have recorded passing probe
+results. Faculty/team acceptance of their representative environment/window remains
+pending. Retrospective recordings require faculty acceptance if historical sprint
+videos were mandatory at the original dates. Production retention, certificates,
+database security and backup policy also require institutional decisions.
 
-See the [validation and release report](docs/OEP-2026-13_Validation_and_Release_Report.pdf),
-[requirement matrix](docs/requirements-traceability.md), and
-[executed validation record](docs/validation-execution.md) for actual test outcomes
-and acceptance boundaries. The [maintenance plan](docs/maintenance-plan.md) covers
-release, recovery and retention decisions; the [demonstration plan](docs/demo-plan.md)
-provides a timed walkthrough for the team.
+The public project board was verified read-only on 5 December. The connected token
+cannot inspect or change its private workflow settings. Public Done status alone
+does not establish that an associated closed pull request was merged.
 
-The current [STP execution addendum](docs/stp-execution.md) records Actual Result
-and Pass/Fail status for every planned case. The
-[security validation and fuzzing plan](docs/security-validation-plan.md) and
-[review closure](docs/validation-review-closure.md) document the expanded security
-checks and 80% aggregate server/frontend coverage gates.
+No human signatures, old sprint dates, code-review approvals or long-term uptime
+claims have been invented. This package completes the preparable materials and
+explicitly records the human acceptance boundary.
 
-The combined implementation was approved by a teammate and merged to `main` through
-PR #76 on 6 December 2026 (see [live GitHub evidence](docs/github-evidence.md)). Institutional production acceptance
-requires the decisions listed in the report.
+Run `node scripts/check-submission.cjs` to verify required files and evidence
+consistency. The complete CI pipeline independently reruns application validation.
