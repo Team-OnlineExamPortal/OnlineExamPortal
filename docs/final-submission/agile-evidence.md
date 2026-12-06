@@ -38,7 +38,7 @@ All 27 original requirement stories show Story Points, named assignees and Done 
 
 An actual approving review by Saikavin-S exists on PR #57, dated 19 November 2026: https://github.com/Team-OnlineExamPortal/OnlineExamPortal/pull/57#pullrequestreview-5979822153
 
-The consolidated release still requires a fresh teammate approving review. Earlier PRs #59-#74 were closed without merging and do not prove their work reached main. Public Done status is therefore planning evidence, not release acceptance.
+The consolidated release PR #76 was approved by Saikavin-S and merged to main on 6 December 2026 (see `../github-evidence.md`). Earlier PRs #59-#74 were closed without merging and do not prove their work reached main. Public Done status is therefore planning evidence, not release acceptance.
 
 Git commit authorship counts for the source revision are preserved below. They show recorded authorship, not independent proof that a member personally wrote or understands every line. AI-assisted changes must be reviewed and explained honestly.
 

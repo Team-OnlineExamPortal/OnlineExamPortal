@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-06",
+  "tool": "eslint-plugin-security (recommended) via ESLint 9; scope server/src, server/scripts, client/src excluding tests",
+  "filesScanned": 31,
+  "findings": 26,
+  "byRule": {
+    "security/detect-object-injection": 23,
+    "security/detect-non-literal-fs-filename": 3
+  },
+  "npmAudit": {
+    "before": {
+      "server": {
+        "high": 2,
+        "packages": [
+          "body-parser <1.20.9",
+          "mongoose 9.0.0-9.12.1"
+        ]
+      },
+      "client": {
+        "total": 0
+      }
+    },
+    "after": {
+      "serverProduction": 0,
+      "clientProduction": 0,
+      "serverDevelopmentOnly": "moderate advisories in jest/glob test tooling (fix requires a breaking jest downgrade); not shipped"
+    },
+    "fix": "npm audit fix in server/: body-parser 1.20.8->1.20.9, mongoose 9.11.2->9.13.2 (+ patch updates of mongodb, bson, mquery); tests re-run: 137 passed"
+  }
+}

@@ -12,7 +12,7 @@ and source revisions.
 | STP actual results absent | Current execution addendum contains expected/actual results and status for all TC-01 to TC-29 | 27 PASS, 2 PENDING acceptance; no empty result cells |
 | No pen-test/fuzzing plan | Scoped threat/case/expected-result plan plus bounded seeded executable probe in Jenkins | Local execution: 10 groups PASS, 298 requests; safe JSON evidence committed |
 | Coverage gate only one file | Server-wide and frontend-wide aggregate gates enforce 80% lines/statements/functions/branches; separate domain run also enforces 80% | 137 server and 29 frontend cases passed with all gates |
-| Mandatory code review | Protected main and teammate review remain required; maintenance plan records release workflow | Approval remains pending; CI does not impersonate a human reviewer |
+| Mandatory code review | Protected main and teammate review remain required; maintenance plan records release workflow | Update 6 Dec 2026: PR #76 was approved by teammate Saikavin-S and merged to main; CI does not impersonate a human reviewer |
 
 ## Executed expanded coverage
 

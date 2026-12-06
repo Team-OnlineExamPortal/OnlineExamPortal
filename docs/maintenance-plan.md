@@ -57,3 +57,15 @@ Verify the requirement matrix against the final commit, attach actual CI and
 deployment evidence, collect team contribution/review history, and rehearse
 student and administrator workflows. Each owner should explain their code,
 tests, data invariants and security decisions.
+
+## Maintenance categories
+
+| Type | Online Exam Portal example | Trigger | Owner | Process and evidence |
+| --- | --- | --- | --- | --- |
+| Corrective | Fix a defect such as an overdue attempt not finalizing, or a wrong score; patch a failing API route | Defect report, failed exam-window readiness/audit event, failing CI | Module owner (Saikavin S auth/admin, Samarth Kotian questions/scoring, Samrudh C Patil exams/attempts, Satyam Goyal student UI) | Reproduce with a failing regression test, fix on a `fix/...` branch, run lint/unit/integration/Jenkins, teammate review, tag patch release |
+| Adaptive | Move to a new Node.js LTS, new MongoDB major version, new browser or container base image; change deployment host or TLS setup | Platform end-of-life, dependency or infrastructure change | Release owner with whole team | Update Dockerfiles/compose, re-run the full Jenkins pipeline and HTTPS smoke/security checks, update `deployment.md` |
+| Perfective | Add per-question time limits, result-release scheduling, richer analytics, accessibility and usability improvements | User/faculty feedback, backlog grooming | Product owner / feature owner | New backlog story with acceptance criteria, new test cases added to `test-cases.xlsx`, coverage gates must still pass |
+| Preventive | Refactor technical debt, keep evaluation logic isolated, update dependencies, review `npm audit`, rehearse backup restore and load/availability checks | Scheduled review before each exam term; dependency advisories | Whole team, reviewed by a teammate | Dependency updates on a branch, ESLint and coverage gates (80%), restore drill into an isolated database, record results in the release notes |
+
+Every maintenance change keeps the requirement IDs affected, a linked issue, a reviewed pull
+request and passing CI before it is merged to protected `main`.
