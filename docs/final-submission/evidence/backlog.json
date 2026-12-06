@@ -1,0 +1,314 @@
+{
+  "observedDate": "2026-12-05",
+  "source": "https://github.com/orgs/Team-OnlineExamPortal/projects/1",
+  "method": "Public browser board plus GitHub REST issues/milestones",
+  "items": [
+    {
+      "number": 1,
+      "title": "FR-001 \u2014 Register and log in with a unique email",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 2,
+      "title": "FR-002 \u2014 Enforce Student versus Administrator access",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 3,
+      "title": "FR-003 \u2014 Let administrators create, edit, disable and categorize MCQs",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 4,
+      "title": "FR-004 \u2014 Let administrators create exams with duration, window and selection criteria",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 5,
+      "title": "FR-005 \u2014 Randomly select and shuffle questions per attempt",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 6,
+      "title": "FR-006 \u2014 Show currently available exams to authenticated students",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 7,
+      "title": "FR-007 \u2014 Provide timed attempts with remaining time shown",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 8,
+      "title": "FR-008 \u2014 Allow navigation and mark for review",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 9,
+      "title": "FR-009 \u2014 Automatically save selected answers during an active exam",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 10,
+      "title": "FR-010 \u2014 Automatically submit at the allocated time limit",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 11,
+      "title": "FR-011 \u2014 Prevent two active attempts by one student for the same exam",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 12,
+      "title": "FR-012 \u2014 Evaluate objective answers and calculate total score on submission",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 5
+    },
+    {
+      "number": 13,
+      "title": "FR-013 \u2014 Generate and store one final result for each completed attempt",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 14,
+      "title": "FR-014 \u2014 Show a student only their own history, scores and performance",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 15,
+      "title": "FR-015 \u2014 Provide exam-wise and student-wise administrator reports",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 16,
+      "title": "NFR-001 \u2014 Performance: 95% of exam-attempt API requests finish within 500 ms under agreed test load",
+      "assignees": [
+        "satyamgoyal06",
+        "Saikavin-S",
+        "samarthkotian",
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 17,
+      "title": "NFR-002 \u2014 Availability: target 99.9% availability during active exam windows",
+      "assignees": [
+        "satyamgoyal06",
+        "Saikavin-S",
+        "samarthkotian",
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 1
+    },
+    {
+      "number": 18,
+      "title": "NFR-003 \u2014 Usability: a student starts an available exam in at most 3 clicks from the dashboard",
+      "assignees": [
+        "satyamgoyal06"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 1
+    },
+    {
+      "number": 19,
+      "title": "NFR-004 \u2014 Reliability: auto-saved state restores within 1 minute after reconnection",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 20,
+      "title": "NFR-005 \u2014 Maintainability: evaluation logic isolated with at least 80% automated unit coverage",
+      "assignees": [
+        "satyamgoyal06",
+        "Saikavin-S",
+        "samarthkotian",
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 21,
+      "title": "NFR-006 \u2014 Testability: question selection and scoring can run without the web framework",
+      "assignees": [
+        "satyamgoyal06",
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 2",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 22,
+      "title": "SEC-001 \u2014 Hash passwords with bcrypt before storage",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 1
+    },
+    {
+      "number": 23,
+      "title": "SEC-002 \u2014 Reject unauthorized access to role-protected APIs",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 24,
+      "title": "SEC-003 \u2014 Validate and sanitize input against NoSQL injection and XSS",
+      "assignees": [
+        "samarthkotian"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 25,
+      "title": "SEC-004 \u2014 Expire JWTs and validate each secured request",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 3
+    },
+    {
+      "number": 26,
+      "title": "SEC-005 \u2014 Do not expose questions to a student before their active attempt",
+      "assignees": [
+        "Samrudh7-0045"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    },
+    {
+      "number": 27,
+      "title": "SEC-006 \u2014 Log failed logins and unauthorized API attempts",
+      "assignees": [
+        "Saikavin-S"
+      ],
+      "milestone": "Sprint 1",
+      "issueState": "closed",
+      "boardStatus": "Done",
+      "storyPoints": 2
+    }
+  ]
+}

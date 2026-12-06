@@ -13,6 +13,10 @@ vi.mock('./api', () => ({
     available: vi.fn(), metadata: vi.fn(), start: vi.fn(), getAttempt: vi.fn(),
     saveAnswer: vi.fn(), submit: vi.fn(), history: vi.fn(),
   },
+  adminApi: {
+    questions: vi.fn().mockResolvedValue([]), exams: vi.fn().mockResolvedValue([]),
+    students: vi.fn().mockResolvedValue([]),
+  },
 }));
 
 const student = { userId: 'student-1', name: 'Satyam Goyal', email: 'satyam@example.test', role: 'Student' };
@@ -44,6 +48,17 @@ beforeEach(() => {
 afterEach(() => { cleanup(); });
 
 describe('student portal journey (NFR-003)', () => {
+  it('routes an administrator login to the administrator workspace', async () => {
+    window.history.replaceState({}, '', '/login');
+    authApi.me.mockResolvedValue({ ...student, role: 'Administrator', name: 'Admin' });
+    const user = userEvent.setup();
+    renderApp();
+    await user.type(await screen.findByLabelText('Email address'), 'admin@example.test');
+    await user.type(screen.getByLabelText('Password'), 'safe-password');
+    await user.click(screen.getByRole('button', { name: /sign in/i }));
+    expect(await screen.findByRole('heading', { name: 'Administration' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /Exam history/ })).toBeNull();
+  });
   it('renders HTML-like question content as text', async () => {
     const user = userEvent.setup();
     const text = '<iframe title="untrusted question content"></iframe>';
@@ -150,6 +165,28 @@ describe('student portal journey (NFR-003)', () => {
     window.dispatchEvent(new Event('online'));
     await waitFor(() => expect(localStorage.getItem('oep-attempt-pending-attempt-1')).toBeNull());
     expect(examApi.saveAnswer).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the newest answer and waits for an in-flight save before submission', async () => {
+    window.history.replaceState({}, '', '/login');
+    const user = userEvent.setup();
+    let finishFirstSave;
+    examApi.saveAnswer.mockImplementationOnce(() => new Promise((resolve) => { finishFirstSave = resolve; }));
+    Object.defineProperty(window, 'confirm', { configurable: true, writable: true, value: vi.fn(() => true) });
+    renderApp();
+    await user.type(await screen.findByLabelText('Email address'), 'satyam@example.test');
+    await user.type(screen.getByLabelText('Password'), 'safe-password');
+    await user.click(screen.getByRole('button', { name: /sign in/i }));
+    await user.click(await screen.findByRole('link', { name: /start exam/i }));
+    await user.click(await screen.findByRole('button', { name: /correct/i }));
+    await user.click(screen.getByRole('button', { name: /wrong/i }));
+    await user.click(screen.getByRole('button', { name: /finish and submit/i }));
+    expect(examApi.saveAnswer).toHaveBeenCalledTimes(1);
+    expect(examApi.submit).not.toHaveBeenCalled();
+    finishFirstSave({ savedAt: new Date().toISOString() });
+    await waitFor(() => expect(examApi.submit).toHaveBeenCalledTimes(1));
+    expect(examApi.saveAnswer).toHaveBeenLastCalledWith('attempt-1', 'q-1', '1', false, 'jwt-student');
+    expect(localStorage.getItem('oep-attempt-pending-attempt-1')).toBeNull();
   });
 
   it('restores an active attempt after a page reload instead of creating a second attempt', async () => {

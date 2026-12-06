@@ -1,0 +1,15 @@
+{
+  "target": "https://localhost:8443/api/attempts/6afff4d59bb7f1d9a87dd9a4",
+  "concurrency": 20,
+  "durationSeconds": 30,
+  "requestCount": 20438,
+  "statusCounts": {
+    "200": 20438
+  },
+  "p50Ms": 26.69,
+  "p95Ms": 46.44,
+  "p99Ms": 61.92,
+  "thresholdMs": 500,
+  "passed": true,
+  "errors": []
+}

@@ -14,14 +14,19 @@ const jwt = require('jsonwebtoken');
 const { createApp } = require('../src/app');
 const { User, Question, Exam, Attempt } = require('../src/models');
 const { finalizeAttempt } = require('../src/submissions');
+const { finalizeOverdueAttempts } = require('../src/deadlines');
 const binary = process.env.OEP_TEST_MONGOD || 'C:/Program Files/MongoDB/Server/8.2/bin/mongod.exe';
-const integration = fs.existsSync(binary) ? describe : describe.skip;
+const externalUri = process.env.OEP_TEST_MONGO_URI;
+const integration = externalUri || fs.existsSync(binary) ? describe : describe.skip;
 
 integration('results against isolated real MongoDB', () => {
   let mongo, student, other, exam, token, adminToken;
   const api = request(createApp());
   const sign = (user) => jwt.sign({}, process.env.JWT_SECRET, { subject: String(user._id), expiresIn: '1h' });
   beforeAll(async () => {
+    if (externalUri) {
+      await mongoose.connect(externalUri, { dbName: 'oep_test_' + require('node:crypto').randomBytes(8).toString('hex') });
+    } else {
     const port = await new Promise((resolve) => {
       const socket = net.createServer();
       socket.listen(0, '127.0.0.1', () => { const value = socket.address().port; socket.close(() => resolve(value)); });
@@ -30,6 +35,7 @@ integration('results against isolated real MongoDB', () => {
     mongo = spawn(binary, ['--dbpath', directory, '--port', String(port), '--bind_ip', '127.0.0.1'], { windowsHide: true, stdio: 'ignore' });
     mongo.on('error', () => {});
     await mongoose.connect(`mongodb://127.0.0.1:${port}/integration`, { serverSelectionTimeoutMS: 20000 });
+    }
     await Promise.all([User.init(), Attempt.init()]);
     [student, other] = await User.create([
       { name: 'Owner', email: 'owner@test.co', passwordHash: 'unused', role: 'Student' },
@@ -40,7 +46,11 @@ integration('results against isolated real MongoDB', () => {
     exam = await Exam.create({ title: 'Results exam', category: 'Test', questionCount: 3, durationMinutes: 30, startTime: new Date(Date.now() - 10000), endTime: new Date(Date.now() + 3600000), negativeMarking: true });
     await Question.create([0, 1, 2].map((i) => ({ text: `Q${i}`, options: ['no', 'yes'], correctOption: 1, category: 'Test' })));
   });
-  afterAll(async () => { await mongoose.disconnect(); if (mongo) { mongo.kill(); await new Promise((resolve) => mongo.once('exit', resolve)); } });
+  afterAll(async () => {
+    if (externalUri && mongoose.connection.readyState === 1) await mongoose.connection.dropDatabase();
+    await mongoose.disconnect();
+    if (mongo) { mongo.kill(); await new Promise((resolve) => mongo.once('exit', resolve)); }
+  });
   beforeEach(async () => { await Attempt.deleteMany({}); });
 
   async function start() {
@@ -81,7 +91,7 @@ integration('results against isolated real MongoDB', () => {
 
   test('history finalizes overdue attempts, and unrelated students cannot submit them', async () => {
     const attempt = await start();
-    await api.post(`/api/attempts/${attempt.id}/submit`).set('Authorization', `Bearer ${sign(other)}`).expect(404);
+    await api.post(`/api/attempts/${attempt.id}/submit`).set('Authorization', `Bearer ${sign(other)}`).expect(403);
     await Attempt.updateOne({ _id: attempt.id }, { $set: { expiresAt: new Date(Date.now() - 1000) } });
     const history = await api.get('/api/results/me').set('Authorization', `Bearer ${token}`).expect(200);
     assert.equal(history.body[0].score, 0); assert.equal(history.body[0].unansweredCount, 3);
@@ -93,6 +103,52 @@ integration('results against isolated real MongoDB', () => {
     await Attempt.updateOne({ _id: attempt.id }, { $unset: { gradingSnapshot: 1 }, $set: { questions: [] } });
     await assert.rejects(finalizeAttempt(attempt.id), { code: 'GRADING_UNAVAILABLE' });
     assert.equal((await Attempt.findById(attempt.id)).result, undefined);
+  });
+
+  test('reading an overdue attempt persists its final score and rejects later answers', async () => {
+    const attempt = await start();
+    const expiresAt = new Date(Date.now() - 1000);
+    await Attempt.updateOne({ _id: attempt.id }, { $set: { expiresAt } });
+    const response = await api.get(`/api/attempts/${attempt.id}`).set('Authorization', `Bearer ${token}`).expect(200);
+    assert.equal(response.body.status, 'submitted');
+    const stored = await Attempt.findById(attempt.id);
+    assert.equal(stored.result.unansweredCount, 3);
+    assert.equal(new Date(stored.result.completedAt).getTime(), expiresAt.getTime());
+    await api.put(`/api/attempts/${attempt.id}/answers`).set('Authorization', `Bearer ${token}`)
+      .send({ questionId: attempt.questions[0].id, optionId: '1' }).expect(409);
+  });
+
+  test('invalid option and review values never modify persisted answers', async () => {
+    const attempt = await start();
+    for (const fields of [{ optionId: {} }, { optionId: true }, { optionId: '-1' },
+      { optionId: '2' }, { optionId: 0.5 }, { review: 'false' }]) {
+      await api.put(`/api/attempts/${attempt.id}/answers`).set('Authorization', `Bearer ${token}`)
+        .send({ questionId: attempt.questions[0].id, ...fields }).expect(400);
+    }
+    const stored = await Attempt.findById(attempt.id);
+    assert.deepEqual(stored.answers, {});
+    assert.deepEqual(stored.reviews, {});
+  });
+
+  test('deadline sweep finalizes an attempt without a browser request', async () => {
+    const attempt = await start();
+    await Attempt.updateOne({ _id: attempt.id }, { $set: { expiresAt: new Date(Date.now() - 1000) } });
+    const errors = [];
+    await finalizeOverdueAttempts((...args) => errors.push(args));
+    assert.deepEqual(errors, []);
+    const stored = await Attempt.findById(attempt.id);
+    assert.equal(stored.status, 'submitted');
+    assert.equal(stored.result.unansweredCount, 3);
+    await finalizeOverdueAttempts((...args) => errors.push(args));
+    assert.equal(await Attempt.countDocuments({ result: { $exists: true } }), 1);
+  });
+
+  test('backfilling a previously submitted attempt preserves its submission time', async () => {
+    const attempt = await start();
+    const submittedAt = new Date(Date.now() - 1000);
+    await Attempt.updateOne({ _id: attempt.id }, { $set: { status: 'submitted', submittedAt } });
+    const result = await finalizeAttempt(attempt.id);
+    assert.equal(new Date(result.completedAt).getTime(), submittedAt.getTime());
   });
 
   test('concurrent save and submit preserve the winning committed state', async () => {
