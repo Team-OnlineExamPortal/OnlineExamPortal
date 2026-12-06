@@ -20,6 +20,9 @@ async function main() {
 
   const stopDeadlineWorker = startDeadlineWorker();
   const server = createApp().listen(PORT, () => console.log(`OEP API listening on port ${PORT}`));
+  // Outlast nginx's upstream keepalive_timeout (55s) so reused connections are never closed under it.
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
   server.once('close', stopDeadlineWorker);
 }
 
